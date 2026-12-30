@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Styled Rock-Paper-Scissors Game Advanced</title>
+    <style>
+      body {
+        background-color: rgb(26, 25, 25);
+        color: white;
+        font-family: Arial;
+      }
+
+      .para {
+        font-size: 30px;
+        font-weight: bold;
+      }
+
+      .move-icon {
+        height: 60px;
+      }
+
+      .move-button {
+        background-color: transparent;
+        border: 2px dashed white;
+        width: 120px;
+        height: 120px;
+        border-radius: 60px;
+        margin-right: 10px;
+        cursor: pointer;
+      }
+
+      .result {
+        font-size: 25px;
+        font-weight: bold;
+        margin-top: 50px;
+      }
+
+      .score {
+        margin-top: 60px;
+      }
+
+      .reset,
+      .autoPlay {
+        background-color: white;
+        border: none;
+        font-size: 15px;
+        padding: 8px 15px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <p class="para">Rock Paper Scissors</p>
+
+    <button onclick="playGame('rock')" class="move-button">
+      <img src="images/rock.png" class="move-icon">
+    </button>
+
+    <button onclick="playGame('paper')" class="move-button">
+      <img src="images/paper.png" class="move-icon">
+    </button>
+
+    <button onclick="playGame('scissors')" class="move-button">
+      <img src="images/scissors.png" class="move-icon">
+    </button>
+
+    <p class="js-result result"></p>
+
+    <p class="js-moves"></p>
+
+    <p class="js-score score"></p>
+
+    <button onclick="
+      score.wins = 0;
+      score.losses = 0;
+      score.ties = 0;
+      localStorage.removeItem('score');
+      updateScoreElem();
+    " class="reset">Reset Score</button>
+
+    <button class="autoPlay" onclick="autoPlay()">Auto Play</button>
+
+    <script>
+      let score = JSON.parse(localStorage.getItem('score')) || {
+        wins: 0,
+        losses: 0,
+        ties: 0
+      };
+
+      updateScoreElem();
+
+      let isAutoPlaying = false;
+      let intervalId;
+
+      function autoPlay() {
+        if (!isAutoPlaying) {
+          intervalId = setInterval(function () {
+            const playerMove = pickComputerMove();
+            playGame(playerMove);
+          }, 1000);
+          isAutoPlaying = true;
+        } else {
+          clearInterval(intervalId);
+          isAutoPlaying = false;
+        }
+      }
+
+      function playGame(playerMove) {
+        const computerMove = pickComputerMove();
+        let result = '';
+
+        if (playerMove === computerMove) {
+          result = 'Tie.';
+        } else if (
+          (playerMove === 'rock' && computerMove === 'scissors') ||
+          (playerMove === 'paper' && computerMove === 'rock') ||
+          (playerMove === 'scissors' && computerMove === 'paper')
+        ) {
+          result = 'You win!';
+        } else {
+          result = 'You lose.';
+        }
+
+        if (result === 'You win!') score.wins++;
+        else if (result === 'You lose.') score.losses++;
+        else score.ties++;
+
+        localStorage.setItem('score', JSON.stringify(score));
+        updateScoreElem();
+
+        document.querySelector('.js-result').innerHTML = result;
+
+        document.querySelector('.js-moves').innerHTML = `
+          You <img src="images/${playerMove}.png" class="move-icon">
+          <img src="images/${computerMove}.png" class="move-icon"> Computer`;
+      }
+
+      function updateScoreElem() {
+        document.querySelector('.js-score')
+          .innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
+      }
+
+      function pickComputerMove() {
+        const randomNumber = Math.random();
+        if (randomNumber < 1/3) return 'rock';
+        if (randomNumber < 2/3) return 'paper';
+        return 'scissors';
+      }
+    </script>
+  </body>
+</html>

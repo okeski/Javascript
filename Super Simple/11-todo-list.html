@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Todo list</title>
+  </head>
+  <body>
+    <p>Todo List</p>
+
+    <input placeholder="Todo name" class="js-input">
+
+    <input type="date">
+
+    <button onclick="addTodo();">Add</button>
+
+    <p class="js-para"></p>
+
+    <script>
+       
+      const todoLists = [];
+
+      function addTodo() {
+        const inputElem = document.querySelector('.js-input');
+        const name = inputElem.value;
+
+        todoLists.push(name); 
+        console.log(todoLists);
+         
+        // To reset textbox after adding// 
+        inputElem.value = '';
+      }
+    </script>
+  </body>
+</html>

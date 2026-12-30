@@ -1,0 +1,27 @@
+.default {
+  text-align: center;
+  background-color: skyblue;
+  height: 100px;
+  width: 50%;
+  margin: 20px;
+} 
+
+.width{
+  width: 80%;
+}
+
+.height{
+  height: 200px;
+}
+
+body{
+  text-align: center;
+}
+
+button{
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  background-color: #d9e8fb;
+  color: #4d4d87;
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Todo List</title>
+    <style></style>
+  </head>
+
+  <body>
+
+    <p>Todo List</p>
+
+    <input placeholder="Todo name" class="js-name-input">
+
+    <button onclick="
+      addTodo();
+    ">Add</button>
+
+    <div class="js-todo-list"></div>
+
+    <script>
+
+      const todoList = ['make dinner', 'wash dishes'];
+
+      renderTodoList();
+
+      function renderTodoList() {
+        //generating the html//
+        let todoListHTML = '';
+
+        for (i=0; i<todoList.length; i++) {
+          const todo = todoList[i];
+          const html = `<p>${todo}</p>`;
+          todoListHTML += html;
+        }
+        console.log(todoListHTML);
+
+        //putting html on page//
+        document.querySelector('.js-todo-list')
+          .innerHTML = todoListHTML;
+      }
+
+      function addTodo() {
+        const inputElem = document.querySelector('.js-name-input');
+        const name = inputElem.value;
+        
+        todoList.push(name);
+        console.log(todoList);
+ 
+        inputElem.value = '';
+
+        renderTodoList();
+      }
+    </script>
+  </body>
+</html>

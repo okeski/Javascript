@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<htmlL>
+  <head>
+    <title>booleans</title>
+  </head>
+  <body>
+    <script>
+      /*
+      console.log(3 < 5);
+      
+      const age = 15;
+      if(age >= 16) { 
+        console.log('You can drive');
+        console.log('Congratulations');
+      } else if(age >= 14) {
+        console.log('Almost there!')
+      } else {
+        console.log('Sorry! You cant drive');
+      } */
+         /*
+      const cartQuantity = 5;
+
+      if (cartQuantity) {
+        console.log('Cart has products');
+      } */
+       
+      /*
+      let age = 20;
+
+      let canVote = (age >= 18) ? "You can vote." : "You cannot vote";
+      console.log(canVote); */
+      /*
+
+      const result = 0 ? 'truthy' : 'falsy';
+      console.log(result);
+
+      const user = {name: 'Alice', age: 30};
+      // if the user has name//
+      user.name && console.log(user.name); */
+       /*
+      const user = {
+        profile: {
+          name: 'Alice'
+        }
+      };
+      const userName = user.profile?.name;
+      console.log(userName);
+
+
+      let userAge = 0;
+      let defaultAge = 25;
+
+      let ageToDisplay = userAge ?? defaultAge;
+      console.log(ageToDisplay);
+      */
+
+      let userName;
+      let defaultName = 'Guest';
+      let displayedName = userName || defaultName;
+      console.log(displayedName);
+      
+      const user = {name: 'Alice', age: 30}
+      // if the user has name//
+      user.name && console.log(user.name);
+      0 && console.log(user.name);
+
+      const message = false && 'hello';
+      console.log(message);
+ 
+    </script>
+  </body>
+</htmlL>

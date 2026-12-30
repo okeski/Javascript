@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>  
+  <head>
+    <title>Insult Generator</title>
+  </head>
+  <body>
+
+    <button onclick="
+       const message = insult();
+       console.log(message);
+       alert(message);
+      ">Click Me!</button>
+
+    <script>
+      function pickRandomWord (array) {
+        return array[Math.floor(Math.random() * array.length)]
+      }
+
+      function insult () {
+        let bodyPart = ['face', 'chest', 'head', 'leg'];
+        let adjective = ['smelly', 'stinky', 'disgusting', 'fooly' ];
+        let words = ['monkey', 'fly', 'rat', 'marmot'];
+
+        //Join strings into a sentence:
+        let string = 'Your ' + pickRandomWord(bodyPart) + ' is like that of a ' + pickRandomWord(adjective) + ' ' + pickRandomWord(words) + '!!!';
+
+        return string;
+      }
+    </script>
+  </body>
+</html>

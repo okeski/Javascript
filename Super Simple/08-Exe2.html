@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Revised-1 Calculator</title>
+  </head>
+  <body>
+    
+    <p>
+      <button onclick="
+         cal('7');
+      ">7</button>
+
+      <button onclick="
+         cal('8');
+      ">8</button>
+
+      <button onclick="
+         cal('9');
+      ">9</button>
+
+      <button onclick="
+        calculation = ' ';
+        console.log(calculation);
+        localStorage.setItem('calculation', calculation);
+      ">A/c</button>
+    </p>
+
+    <p>
+      <button onclick="
+         cal('4');
+        ">4</button>
+
+      <button onclick="
+         cal('5');
+      ">5</button>
+
+      <button onclick="
+         cal('6');
+      ">6</button>
+
+      <button onclick=" cal('*');">*</button>
+
+      <button onclick=" cal('/');">/</button>
+    </p>
+
+    <p>
+      <button onclick="
+         cal('1');
+      ">1</button>
+
+      <button onclick="
+        cal('2');
+      ">2</button>
+
+      <button onclick="
+        cal('3');
+      ">3</button>
+
+      <button onclick=" cal('+');">+</button>
+
+      <button onclick=" cal('-');">-</button>
+    </p>
+
+    <p>
+      <button onclick="
+         cal('0');
+      ">0</button>
+
+      <button onclick=" 
+         cal('.');
+         ">.</button>
+
+      <button>P</button>
+
+      <button onclick="
+        calculation = eval(calculation);
+        console.log(calculation);
+        localStorage.setItem('calculation', calculation);
+      ">=</button>
+
+    </p>
+
+    <script>
+      // to update in localStorage.//
+      let calculation = localStorage.getItem('calculation') || ' ';
+
+      function cal (value) {
+        calculation += value;
+        console.log(calculation);
+        // to save in localStorage//
+        localStorage.setItem('calculation', calculation);
+      }
+    </script>
+  </body>
+</html>  

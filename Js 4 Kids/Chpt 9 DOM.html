@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DOM Tins</title>
+    </head>
+    <body>
+        <h1 id="main-heading"> Hello World!</h1>
+
+        <script>
+            var headingElement = document.getElementById("main-heading");
+            console.log(headingElement.innerHTML);
+            var newHeadingText = prompt("Please provide a new heading");
+            headingElement.innerHTML = newHeadingText; 
+        </script>
+    </body>
+</html>

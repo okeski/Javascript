@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>advanced functions</title>
+  </head>
+  <body>
+
+    <button class="js-button">click</button>
+    <script>
+      /*
+
+      const buttonElem = document.querySelector('.js-button');
+
+      const listerner = () => {
+        console.log('clicked');
+      } 
+
+      buttonElem.addEventListener('click', listerner);
+
+      buttonElem.removeEventListener('click', listerner);
+
+       buttonElem.addEventListener('click', () => {
+        console.log('clicked2');
+      });
+
+
+      
+      const function1 = function greeting() {
+        console.log('hello')
+      };
+      function1();
+
+      const object1 = {
+        num: 2,
+        fun: function greeting() {
+          console.log('hello2');
+        }
+      };
+      object1.fun();
+
+      function run(param) {
+        param();
+      }
+      run(function() {
+        console.log('hello3');
+      });
+       
+      setTimeout(function() {
+        console.log('timeout');
+      }, 2000);
+
+      const value = function() {
+        console.log('Fuck You!')
+      };
+      setTimeout(value, 4000);
+
+      console.log('see u');
+
+      const view = function() {
+        console.log('Damn');
+      };
+      setInterval(view, 5000)
+
+      let array = [
+        'make dinner',
+        'washes dishes',
+        'watch youtube'
+      ];
+      array.forEach(function(value) {
+        console.log(value);
+      })
+        
+      let array2 = [
+        'make dinner',
+        'washes dishes', 
+        'watch youtube'   
+      ];
+      array2.forEach((value) => {
+        if (value === 'washes dishes') {
+           return;
+        }
+         console.log(value);
+      })
+
+       groceries = ['apple', 'orange', 'lime', 'lemon', 'mango'];
+       groceries.forEach(groceryItem =>
+         console.log(' - ' + groceryItem)
+        );
+
+      const arrowFunction = () => {
+        return 5;
+      };
+
+      console.log(arrowFunction());
+
+      const oneLine = () => 2 + 3;
+
+      console.log(oneLine());
+      */
+
+      const numbs = [1, -3, 5];
+      let newNumb = numbs.filter((value, index) => {
+        if (value >= 0) {
+          return true;
+        } else {
+          return false;
+        }
+      });
+      console.log(newNumb);
+
+      const numb = [1, -3, 5];
+      let newNubb = numb.filter((value) => {
+        return value >= 0;
+      }); 
+      console.log(newNubb);
+
+      const array = [1, 1, 3];
+      let dubArray = array.map((value) => {
+        return value * 2;
+      })
+      console.log(dubArray);
+
+      const array1 = [1, 1, 3];
+      let dubArray1 = array1.map(value => value * 2 )
+      console.log(dubArray1);
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+  </head>
+  <body>
+    <script>
+      function isSameProduct(product1, product2) {
+        if((product1.name === product2.name) && (product1.price === product2.price)) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+
+      product1 = {
+        name: 'kiwi',
+        price: 198
+      };
+
+      product2 = {
+        name: 'shawi',
+        price: 188
+      };
+
+      product3 = {
+        name: 'kiwi',
+        price: 198
+      };
+
+      console.log(isSameProduct(product1, product2));
+      console.log(isSameProduct(product1, product3));
+      console.log(isSameProduct(product2, product3));
+
+      const see = 'Good Morning';
+      const that = see.toLowerCase();
+      console.log(that);
+
+      const grab = 'test';
+      const rep = grab.repeat(2);
+      console.log(rep);
+
+      let lrep = grab.repeat(3);
+      console.log(lrep);
+
+      let choice = grab.repeat(5);
+      console.log(choice);
+      
+    </script>
+  </body>
+</html>

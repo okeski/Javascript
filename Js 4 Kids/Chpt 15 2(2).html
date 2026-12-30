@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Moving A Ball With The Keyboard jquery</title>
+  </head>
+
+  <body>
+    <canvas id="canvas" height="400" width="400"></canvas>
+
+    <script src="https://code.jquery.com/jquery-2.1.0.js"></script>
+
+    <script>
+      // Setting up the canvas//
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const width = canvas.width;
+      const height = canvas.height;
+
+      // Defining the circle function//
+      const circle = function (x, y, radius, fillCircle) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI*2, false);
+        if(fillCircle) {
+          ctx.fill();
+        } else {
+          ctx.stroke();
+        }
+      };
+
+      //Creating The Ball Constructor//
+      const Ball = function() {
+        this.x = width/2;
+        this.y = height/2;
+        this.xSpeed = 5;
+        this.ySpeed = 0;  
+      }
+
+      //Defining The Ball Movement//
+      Ball.prototype.move = function() {
+        this.x += this.xSpeed;
+        this.y += this.ySpeed;
+
+        if(this.x < 0){
+          this.x = width;
+        } else if(this.x > width) {
+          this.x = 0;
+        } else if(this.y < 0) {
+          this.y = height
+        } else if(this.y > height){
+          this.y = 0;
+        }
+      }
+
+      // Defining The Draw Method//
+      Ball.prototype.draw = function() {
+        ctx.fillStyle = 'blue';
+        circle(this.x, this.y, 8, true);
+      }
+
+      // Creating SetDirection Method//
+      Ball.prototype.setDirection = function (direction) {
+        if (direction === "up") {
+          this.xSpeed = 0;
+          this.ySpeed = -5;
+        } else if (direction === "down") {
+          this.xSpeed = 0;
+          this.ySpeed = 5;
+        } else if (direction === "left") {
+          this.xSpeed = -5;
+          this.ySpeed = 0;
+        } else if (direction === "right") {
+          this.xSpeed = 5;
+          this.ySpeed = 0;
+        } else if (direction === "stop") {
+          this.xSpeed = 0;
+          this.ySpeed = 0;
+        } else if(direction === 'start') {
+          this.xSpeed = 1;
+          this.ySpeed = 1;
+        }
+      }; 
+      
+      // Reacting To The Keyboard//
+
+      const ball = new Ball();
+
+      $('body').keydown((event)=> {
+        const keyActions = {
+          'Enter': 'start',
+          ' ': 'stop',
+          'ArrowLeft': 'left',
+          'ArrowUp': 'up',
+          'ArrowRight': 'right',
+          'ArrowDown': 'down'
+         };
+        const direction = keyActions[event.key];
+        ball.setDirection(direction);
+      });
+
+      // Animating The Ball//
+      setInterval(() => {
+        ctx.clearRect(0, 0, width, height);
+
+        ball.draw();
+        ball.move();
+
+        ctx.strokeRect(0, 0, width, height);
+      }, 30);
+
+    </script>
+  </body>
+</html>   

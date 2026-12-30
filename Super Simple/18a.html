@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>XMLHttp Request a,b,c,d,e,f,g</title>
+  </head>
+
+  <body>
+    <script>
+      /*
+      // http request//
+      const xhr = new XMLHttpRequest();
+
+      xhr.addEventListener('load', ()=>{
+        console.log(xhr.response);
+      });
+
+      xhr.open('GET', 'https://supersimplebackend.dev/greeting');
+      xhr.send();
+
+
+      // using fetch//
+      fetch('https://supersimplebackend.dev/greeting')
+      .then((response)=>{
+        return response.text();
+      }).then((text)=>{
+        console.log(text)
+      });
+
+      
+
+      //using aysnc/await and fetch//
+      async function getGreeting() {
+        const response = await fetch('https://supersimplebackend.dev/greeting');
+        const text = await response.text();
+        console.log(text);
+      }
+      getGreeting();
+
+      // using async/await and POST//
+      async function postGreeting() {
+        const response =  await fetch('https://supersimplebackend.dev/greeting', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: 'okeski'
+          }) 
+        });
+        const text = await response.text();
+        console.log(text);
+      }
+      postGreeting();
+
+
+      //using aysnc/await and fetch//
+      async function getAmazon() {
+        const response = await fetch('https://amazon.com');
+        const text = await response.text();
+        console.log(text);
+      }
+      getAmazon();
+
+
+      //using aysnc/await and fetch//
+      async function getAmazon() {
+        try{
+          const response = await fetch('https://amazon.com');
+          const text = await response.text();
+          console.log(text);
+        } catch(error){
+          console.log('CORS error. Your request was blocked by the backend.')
+        }
+      }
+      getAmazon();
+
+      */
+
+      // using async/await and POST//
+      async function postGreeting() {
+        try{
+           const response =  await fetch('https://supersimplebackend.dev/greeting', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              } 
+            });
+
+            if(response.status >= 400){
+              throw response;
+            }
+            const text = response.text();
+        }catch(error){
+          if(response.status === 400) {
+            const errorMessage = await error.json;
+            console.log(errorMessage);
+          } else {
+            console.log('Network error. Please try again later')
+          }
+        }
+      }
+      postGreeting();
+
+
+    </script>
+  </body>
+</html>

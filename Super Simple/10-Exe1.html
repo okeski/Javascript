@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Styles</title>
+    <style>
+      .toggle {
+        background-color: rgb(240, 233, 233);
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        padding: 11px 16px;
+        cursor: pointer;
+      }
+
+      .toggled {
+        background-color: black;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+
+    <button class="toggle js-button"
+      onclick="change()"
+    >Gaming</button>
+    <script> 
+
+      function change() {
+        const button = document.querySelector('.js-button');
+        if(!button.classList.contains('toggled')) {
+          button.classList.add('toggled')
+        } else {
+          button.classList.remove('toggled');
+        }
+      }
+    </script>
+  </body>
+</html>

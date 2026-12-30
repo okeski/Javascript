@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>functions</title>
+  </head>
+  <body>
+    <script>
+      function greet(name) {
+        console.log(`Hello ${name} how are uh!`);
+      }
+      greet();
+      greet();
+
+      greet('oke');
+      greet('Simon')
+
+      function hail(name) {
+        if(!name) {
+          console.log('Hi there')
+        } else{
+          console.log(`Hello ${name}!`)
+        }
+      }
+      hail('Okeski');
+      hail('Ejiro');
+      hail();
+
+      function conToFahrenheit(celsius) {
+        fahrenheit = (celsius * 9/5) +32;
+        console.log(fahrenheit);
+
+        alert(`The value is: ${fahrenheit} fahrenheit`);
+      }
+      conToFahrenheit(25);
+
+      function conToCelsius(fahrenheit) {
+        celsius = (fahrenheit - 32) * 5/9;
+        console.log(celsius);
+        
+        alert(`The value is: ${celsius} celsius!`)
+      }
+      conToCelsius(86)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Canvas Try It Out 3 Snowman</title>
+    </head>
+    <body>
+        <canvas id="canvas" height="500" width="500"></canvas>
+
+        <script>
+            var canvas = document.getElementById("canvas");
+            var ctx = canvas.getContext("2d");
+
+            var circle = function (x, y, radius) {
+                ctx.beginPath();
+                ctx.arc(x, y, radius, Math.PI*2, false);
+                ctx.stroke();   
+            };
+
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "black";
+            circle(100, 100, 30);
+            circle(100, 180, 50);
+
+            var fillCircle = function (x, y, radius, fillColor) {
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI*2);
+                ctx.fillStyle = fillColor;
+                ctx.fill();
+            }
+            // Snowmans eyes//
+            ctx.fillStyle = "black";
+            fillCircle(90, 95, 4);
+            fillCircle(110, 95, 4);
+            
+            // Snowmans nose//
+            ctx.fillStyle = "yellow"
+            fillCircle(100, 105, 4);
+            
+            //Snowmans body//
+            ctx.fillStyle = "blue";
+            fillCircle(100, 155, 6);
+            fillCircle(100, 183, 6);
+            fillCircle(100, 210, 6);
+
+        </script>
+
+
+    </body>
+</html>

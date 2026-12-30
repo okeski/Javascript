@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exe 9.1</title>
+    </head>
+    <body>
+        <h1 id="heading">Hello World!</h1>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+             $(document).ready(function() {
+                const maxFlashes = 5;
+
+                for (let i = 0; i<5; i++) {
+                    setTimeout(function() {
+                        const duration = (i + 1) * 1000;
+                        $("h1").fadeOut(duration/2).fadeIn(duration/2);
+                    }, i * 1000);
+                }
+             });
+        </script>
+    </body>
+</html>  

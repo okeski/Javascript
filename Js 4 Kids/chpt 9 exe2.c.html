@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exe 9.2</title>
+    </head>
+    <body>
+
+        <h1 id="heading">Welcome to Atalanta !</h1>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            var fadeTime;
+            for(var i = 0; i < 5; i=i+1) {
+                fadeTime = (i+1)*1000;
+                $("#heading").fadeOut(fadeTime/2).fadeIn(fadeTime/2);
+            }
+        </script>
+    </body>
+</html>

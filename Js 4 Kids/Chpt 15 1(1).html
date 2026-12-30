@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Keyboard input</title>
+  </head>
+
+  <body>
+    <canvas id="canvas" width="400" height="400 "></canvas>
+
+    <script>
+
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const width = canvas.width;
+      const height = canvas.height;
+
+
+      var keyNames = {
+        13: 'enter',
+        32: 'space',
+        37: 'left',
+        38: 'up',
+        39: 'right',
+        40: 'down'
+      };
+ 
+      document.body.addEventListener('keydown', (event)=>{
+        console.log(event.keyCode)
+      });
+    </script>
+  </body>
+</html>

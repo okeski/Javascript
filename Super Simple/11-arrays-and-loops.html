@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Arrays and loops</title>
+  </head>
+  <body>
+    <script>
+      /*
+      const myArray = [10, 20, 30, 40];
+      console.log(myArray)
+
+      console.log(myArray[3]);
+      
+      myArray[3] = 99;
+      console.log(myArray);
+
+      myArray.push(100);
+      console.log(myArray);
+
+      myArray.splice(0, 2);
+      console.log(myArray);
+
+      let animals = [];
+      animals.push("Cat");
+      animals.push("Dog");
+      animals.push("Sheep");
+      console.log(animals);
+      */
+     /*
+     let i = 1;
+     while (i <= 5) {
+      console.log(i); i++;
+     }
+     
+      // to generate random no.s untill one is at least 0.5//
+     let randomNumber = 0;
+      while(randomNumber < 0.5) {
+        randomNumber = Math.random();
+      }
+      console.log(randomNumber);
+      
+      // looping through an array// 
+      const list = [
+        'make dinner',
+        'wash dishes',
+        'watch movies',
+        'play chess'
+      ]; 
+
+      for (let index = 0; index <= list.length - 1; index++) {
+       // accessing values in the array using the index// 
+        const value = list[index]; 
+        console.log(value);
+      }
+      // index === i//
+      
+      
+      //Accumulator pattern// 
+      const numbers = [1, 1, 3];
+      let total = 0; 
+
+      for (let i=0; i<numbers.length; i++) {
+        let number = numbers[i];
+        total += number; 
+        //total = total + number;
+      }
+      console.log(total);
+
+      const doubled = [];
+      for (i=0; i<numbers.length; i++) {
+        const numb = numbers[i];
+        doubled.push(numb*2);
+      };
+      console.log(doubled);
+      
+
+      const array1 = [1, 2, 3];
+      //const array2 = array1 // serve as reference
+
+      const array2 = array1.slice(); //creates a copy of array
+      array2.push(4);
+      console.log(array1);
+      console.log(array2);
+
+
+      const [firstValue, secondValue] = [1, 2, 3, 4];
+      console.log(firstValue);
+
+
+      for(i=1; i<=10; i++) {
+        if (i === 3) {
+          continue;
+        }
+        console.log(i);
+        if(i === 8) {
+          break;
+        }
+      }
+
+      // to skip numbers divisible by 3 %3 === 0;
+      for(i=1; i<=10; i++) {
+        if (i%3 === 0) {
+          continue;
+        }
+        console.log(i);
+        if(i === 8) {
+          break;
+        }
+      }
+      
+
+
+      let i = 1;
+      while( i<=10) {
+        if(i%3 === 0) {
+          i++
+          continue;
+        }
+        console.log(i);
+        i++;
+      }
+       */
+
+      for(i=1; i<=10; i++) {
+        
+        console.log(i);
+        if (i === 8) {
+          break;
+        }
+      }
+
+      function doubleArray(numbers) {
+        
+        const doubled = [];
+        for (i=0; i<numbers.length; i++) {
+          const numb = numbers[i];
+          if(numb === 0) {
+            return doubled;
+          }
+          doubled.push(numb*2);
+        };
+        return doubled;
+      }
+      console.log(doubleArray([1, 1, 3, 0, 4, 5]));
+      
+    </script>
+  </body>
+</html>

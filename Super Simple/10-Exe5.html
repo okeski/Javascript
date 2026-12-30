@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Styled Revised-2 Calculator</title>
+    <style>
+      body {
+        background-color: black;
+      }
+
+      button {
+        background-color: rgb(58, 56, 56);
+        color: white;
+        border: none;
+        height: 50px;
+        width: 50px;
+        border-radius: 25px;
+        padding: 17px;
+        margin-right: 5px;
+      }
+
+      .but {
+        background-color: orange;
+      }
+
+      .display {
+        color: white;
+        font-size: xx-large;
+      }
+    </style>
+  </head>
+  <body>
+    
+    <p class="js-display display"></p>
+
+    <p>
+      <button onclick="
+         cal('7');
+      ">7</button>
+
+      <button onclick="
+         cal('8');
+      ">8</button>
+
+      <button onclick="
+         cal('9');  
+      ">9</button>
+
+      <button onclick=" cal(' / ');" class="but">/</button>
+
+    </p>
+
+    <p>
+      <button onclick="
+         cal('4');
+        ">4</button>
+
+      <button onclick="
+         cal('5');
+      ">5</button>
+
+      <button onclick="
+         cal('6');
+      ">6</button>
+
+      <button onclick=" cal(' * ');" class="but">*</button>
+    </p>
+
+    <p>
+      <button onclick="
+         cal('1');
+      ">1</button>
+
+      <button onclick="
+        cal('2');
+      ">2</button>
+
+      <button onclick="
+        cal('3');
+      ">3</button>
+
+      <button onclick=" cal(' - ');" class="but">-</button>
+    </p>
+
+    <p>
+      <button onclick="
+         cal('0');
+      ">0</button>
+
+      <button onclick=" 
+         cal('.');
+      ">.</button>
+
+      <button onclick="
+        calculation = eval(calculation);
+        console.log(calculation);
+        displayCal();
+        localStorage.setItem('calculation', calculation);
+      ">=</button>
+
+      <button onclick=" cal(' + ');" class="but">+</button>
+
+    </p>
+
+    <p>
+      <button onclick="
+        calculation = ' ';
+        console.log(calculation);
+        displayCal();
+
+        localStorage.setItem('calculation', calculation);
+      ">A/c</button>
+    </p>
+
+    <script>
+      // to update in localStorage//
+      let calculation = localStorage.getItem('calculation') || ' ';
+
+      displayCal();
+
+      function cal (value) {
+        calculation += value;
+        console.log(calculation);
+
+        displayCal();
+        // to save in localStorage//
+        localStorage.setItem('calculation', calculation);
+      }
+
+      function displayCal() {
+        const inputElem = document.querySelector('.js-display')
+        inputElem.innerHTML = calculation;
+      }
+    </script>
+  </body>
+</html>  

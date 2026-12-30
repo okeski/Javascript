@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Loops</title>
+  </head>
+  <body>
+    <script>
+      /*
+      let count = 0;
+      for(count=0; count<10; count+=2) {
+        console.log(count);
+      }
+
+      let count1 = 5;
+      for(count1=5; count1 >= 0; count1-=1) {
+        console.log(count1);
+      }
+       
+      let count = 0;
+      while(count<10) {
+        console.log(count); count+=2;
+      }
+
+      let count1 = 5;
+      while(count1>=0) {
+        console.log(count1); count1-=1
+      }
+      
+      const numbers = [1, 2, 3]
+
+      const plus1 = [];
+
+      for(i=0; i<numbers.length; i++) {
+        const numb = numbers[i];
+        plus1.push(numb + 1);
+      }
+      console.log(plus1);
+
+      function addOne(value) {
+        const plus1 = [];
+        for(i=0; i<value.length; i++) {
+          const numb = value[i];
+          plus1.push(numb + 1);
+        }
+        return plus1;
+      }
+      console.log(addOne([1, 2, 3]));
+      console.log(addOne([-2, -1, 0, 99])); 
+      
+      
+
+      function addNumb(array, num) {
+        const add = [];
+        for (i=0; i<array.length; i++) {
+          const nu = array[i] + num;
+          add.push(nu);
+        }
+        return add;
+      }
+      console.log(addNumb([1, 2, 3], 2));
+      console.log(addNumb([1, 2, 3], 3));
+      console.log(addNumb([-2, -1, 0, 99], 2));
+      
+
+    
+      function addarrays(array1, array2) {
+        const add = [];
+        for(i=0; i<array1.length; i++) {
+          const numb = array1[i] + array2[i];
+          add.push(numb);
+        }
+        return add;
+      }
+      console.log(addarrays([1, 1, 2],[1, 1, 3]));
+      console.log(addarrays([1, 2, 3],[4, 5, 6])); 
+      */
+
+      function countPositive(nums) {
+        let result = 0;
+        
+        for(i=0; i<nums.length; i++) {
+          if (nums[i] > 0) {
+            result ++;
+          }
+        }
+        return result;
+      }
+      console.log(countPositive([1, -3, 5]));
+      console.log(countPositive([-1, 3, -5, 7, 10]));
+      
+    </script>
+  </body>
+</html>

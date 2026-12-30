@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+  </head>
+  <body>
+
+    <input placeholder="type here" class="js-input" 
+    onkeyup="typing()">
+    <p class="js-para"></p>
+
+    <script>
+      function typing() {
+        const inputElem = document.querySelector('.js-input');
+        document.querySelector('.js-para')
+         .innerHTML = inputElem.value; 
+      }
+    </script>  
+  </body>

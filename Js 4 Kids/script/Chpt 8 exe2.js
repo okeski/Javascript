@@ -1,0 +1,13 @@
+function areSame (array1, array2) {
+    if (array1.length !== array2.length){
+        return false;
+    }
+    for (i = 0; i < array1.length; i=i+1) {
+        if(array1[i] !== array2[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+console.log(areSame([1, 2, 3], [1, 2, 3]));

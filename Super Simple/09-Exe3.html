@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+  </head>
+  <body>
+
+    <input placeholder="Name" class="js-input" 
+    onkeydown="handleCostKeyDown(event)">
+
+    <button onclick="message();">Submit</button>
+
+    <p class="js-message"></p>
+
+    <script>
+
+      function message() {
+        const inputElem = document.querySelector('.js-input');
+        document.querySelector('.js-message')
+         .innerHTML = `Your name is: ${inputElem.value}`;
+      };
+
+      function handleCostKeyDown(event) {
+        console.log(event.key);
+        if (event.key === 'Enter') {
+          message();
+        }
+      }
+    </script>
+  </body>
+</html>

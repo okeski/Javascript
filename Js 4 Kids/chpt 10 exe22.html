@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Animating h1 element in a square</title>
+        <style>
+            body {
+                position: relative;
+                height: 100vh;
+                overflow: hidden;
+                margin: 0;
+            }
+            h1 {
+                position: absolute;
+                top: 0;
+                left: 0;
+                transition: left 0.1s, top 0.1s;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 id="animated-heading">Animate Me! </h1>
+    </body>
+
+    <script>
+        const heading = document.getElementById("animated-heading");
+        let position = {left: 0, top: 0};
+        const step = 200
+        let direction = 'right';
+
+        setInterval(() => {
+            switch (direction) {
+                case 'right':
+                    position.left += step;
+                    if (position.left >= window.innerWidth - heading.offsetWidth) {
+                        position.left = window.innerWidth - heading.offsetWidth;
+                        direction = 'down';
+                    }
+                    break;
+
+                case 'down':
+                    position.top += step;
+                    if (position.top >= window.innerWidth - heading.offsetHeight) {
+                        position.top = window.innerWidth - heading.offsetHeight;
+                        direction = 'left';
+                    }
+                    break;
+
+                case 'left':
+                    position.left -= step;
+                    if (position.left <= 0) {
+                        position.left = 0;
+                        direction = 'up';
+                    }
+                    break;
+
+                case 'up':
+                    position.top -= step;
+                    if (position.top <= 0) {
+                        position.top = 0;
+                        direction = 'right';
+                    }
+                    break;                   
+            }
+
+            heading.style.left = position.left + 'px';
+            heading.style.top = position.top + 'px';
+        }, 500);
+
+    </script>
+</html>

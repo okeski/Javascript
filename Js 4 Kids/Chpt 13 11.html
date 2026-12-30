@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Circle function that fills</title>
+    </head>
+    <body>
+        <canvas id="canvas" width="200" height="200"></canvas>
+
+        <script>
+            var canvas = document.getElementById("canvas");
+            var ctx = canvas.getContext("2d");
+
+            var fillCircle = function (x, y, radius, fillColor) {
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI*2);
+                ctx.fillStyle = fillColor;
+                ctx.fill();
+            } 
+            ctx.fillStyle = "blue";
+            fillCircle(50, 50, 20);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Styled DOM projects</title>
+    <style>
+
+      body {
+        font-family: "Arial";
+      }
+
+      .sub-button{
+        border: none;
+        background: black;
+        color: white;
+        padding: 10px 15px; 
+        font-weight: bold; 
+        border-radius: 40px;
+        cursor: pointer;
+        margin-bottom: 30px;
+      }
+      .subed{
+        background-color: rgb(238, 238, 238);
+        color: black;
+      } 
+      .input {
+        font-size: 15px;
+        padding: 10px;
+      }
+
+      .cal {
+        background-color: green;
+        color: white;
+        border: none;
+        font-size: 15px;
+        padding: 12px 15px;
+        cursor: pointer;
+      }
+      
+    </style>
+  </head>
+  <body>  
+
+    <p>YouTube Subscribe Button</p>
+    <button onclick="
+      subscribe();
+    "  class="js-sub-button sub-button">Subscribe</button>
+
+    <p>Amazon Shipping Calculator</p>  
+    <input placeholder="Cost of order" 
+    class="js-cost-input input" onkeydown="
+      handleCostKeyDown(event);
+    ">   
+    <button onclick=" 
+      calculateTotal() 
+    " class="cal">Calculate</button>
+    <p class="js-total-cost"></p>
+
+    <script> 
+
+      function handleCostKeyDown(event) {
+        console.log(event.key);
+        if (event.key === 'Enter') {
+          calculateTotal();
+        } 
+      }
+
+      function calculateTotal () {
+        const inputElem = document.querySelector('.js-cost-input'); 
+        let cost = Number(inputElem.value);
+
+        if (cost < 40) {
+          cost = cost + 10;
+        }
+
+        document.querySelector('.js-total-cost').innerHTML = `$${cost}`;
+      }
+
+      function subscribe() {
+         const buttonElem = document.querySelector
+         ('.js-sub-button');
+
+          if (buttonElem.innerText === 'Subscribe') {
+            buttonElem.innerHTML = 'Subscribed';
+            buttonElem.classList.add('subed');
+          } else{
+            buttonElem.innerHTML = 'Subscribe';
+            buttonElem.classList.remove('subed');
+          }
+        };
+    </script>
+  </body>
+</html>      

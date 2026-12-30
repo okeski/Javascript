@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Buttons styles</title>
+    <style>
+      .add {
+        background-color: rgb(255, 216, 20);
+        font-family: Arial;
+        font-weight: bold;
+        font-size: 15px;
+        border: none;
+        padding: 10px 40px;
+        border-radius: 30px;
+        margin-right: 10px;
+      }
+
+      .request {
+        background-color: black;
+        color: white;
+        font-family: Arial;
+        font-size: 10px;
+        font-weight: bold;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 20px;
+        margin-right: 10px;
+      }
+
+      .schedule {
+        background-color: rgb(230, 230, 230);
+        color: black;
+        font-size: 12px;
+        font-weight: bold;
+        border: none;
+        border-radius: 5px;
+        padding:10px 16px;
+        margin-right: 10px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <button class="add">Add to Cart</button>
+
+    <button class="request">Request now</button>
+
+    <button class="schedule">Schedule for later</button>
+
+    <button class="js-button">Test</button>
+
+    <script>  
+    const elem = document.querySelector('.js-button').classList.contains('js-button');
+
+    console.log(elem);
+    </script>
+  </body>
+</html>

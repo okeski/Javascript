@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+  </head>
+  <body>
+    <script>
+      /*
+      function minMax(nums) {
+        // starting values for min and max are 0 //  
+        result = {
+          min: nums[0],
+          max: nums[0]
+        };
+
+        for(i=0; i<nums.length; i++) {
+          const value = nums[i];
+          // if value is less than min, update min
+          if(value < result.min) {
+            result.min = value;
+          }
+           
+          // if value is greater than the max, update the max//
+          if(value > result.max) {
+            result.max = value;
+          }
+        }
+        return result;
+      }
+      console.log(minMax([1, -3, 5]));
+      console.log(minMax([-2, 3, -5, 7, 10])); 
+
+      
+     function minMax(nums) {
+      results = {
+        min: nums[0],
+        max: nums[0]
+      };
+      for(i=0; i<nums.length; i++) {
+        const val = nums[i];
+        //if value is null or less than min, update min. //
+        if(results.min === null || val < results.min) {
+          results.min = val;
+        }
+        //if value is null or greater than max, update max. //
+        if(results.max === null || val > results.max) {
+          results.max = val;
+        }
+      }
+      return results
+     }
+     console.log(minMax([1, -3, 5]));
+     console.log(minMax([-2, 3, -5, 7, 10])); 
+
+     console.log(minMax([])); 
+     console.log(minMax([3])); 
+
+     */
+    
+     function countWords(words) {
+      result = {};
+      for(i=0; i<words.length; i++) {
+        const word = words[i];
+
+        if(!result[word]) {
+          result[word] = 1;
+        } else {
+          result[word] ++;
+        }
+      }
+      return result;
+     }
+     console.log(countWords(['apple', 'grape', 'apple', 'apple']));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+ <head>
+     <title>Draw and fill circle function</title>
+ </head>
+
+ <body>
+    <canvas id="canvas" height="300" width="300"></canvas>
+
+    <script>
+        var canvas = document.getElementById("canvas");
+        var ctx = canvas.getContext("2d");
+
+        var circle = function (x, y, radius, fillCircle) {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2); 
+            if (fillCircle) {
+                ctx.fill();
+            } else {
+                ctx.stroke();
+            }
+        };
+
+        ctx.strokeStyle = "black"; // Corrected to strokeStyle
+        ctx.lineWidth = 2;
+
+        // Draw snowman body
+        circle(100, 50, 30, false); // Head
+        circle(100, 110, 50, false); // Middle
+        circle(100, 170, 70, false); // Bottom
+        
+        // Designing head and body
+        ctx.fillStyle = "black";
+        circle(85, 40, 4, true);
+        circle(113, 40, 4, true);
+        circle(100, 130, 6, true);
+        circle(100, 170, 6, true);
+        circle(100, 200, 6, true);
+
+        // Nose
+        ctx.fillStyle = "yellow";
+        circle(100, 52, 4, true);
+
+    </script>
+ </body>
+
+</html>
